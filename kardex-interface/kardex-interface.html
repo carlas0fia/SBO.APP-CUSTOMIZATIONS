@@ -1,0 +1,109 @@
+<form name="frm" method="post" autocomplete="off" ng-submit="$event.preventDefault()" novalidate focus-first ng-init="vm.initCustom()">
+    <md-button id="btn_save" class="md-fab md-primary md-fab-bottom-right" aria-label="{{'post'|translate}}"
+               ng-disabled="frm.$invalid || $root.showSpinner"
+               prevent-duplicate-click
+               ng-click="vm.onSave($event)">
+        <md-tooltip md-direction="left" md-autohide>{{'post'|translate}}</md-tooltip>
+        <md-icon class="material-icons" role="img" aria-hidden="true">save</md-icon>
+    </md-button>
+    <md-content ng-class="{'disabled':$root.showSpinner}">
+        <md-autocomplete style="height:70px!important"
+                         append-icon="assignment"
+                         md-no-cache="true"
+                         md-input-name="fld_doc_entry"
+                         md-input-id="fld_doc_entry"
+                         md-floating-label="{{'document'|translate}}"
+                         md-selected-item="vm.model.document"
+                         md-search-text="document_search_text"
+                         md-items="document in vm.onDocumentSearch(document_search_text)"
+                         md-selected-item-change="vm.onDocumentSelection(document)"
+                         md-item-text="document.docNum"
+                         md-clear-button="true"
+                         md-min-length="1"
+                         md-input-minlength="1"
+                         md-input-maxlength="30"
+                         md-require-match
+                         md-match-case-insensitive
+                         md-select-on-match
+                         md-select-on-focus
+                         md-delay="500"
+                         md-autoselect="true"
+                         md-menu-class="autocomplete-custom-template"
+                         input-enter-as-tab>
+            <md-item-template>
+                <span class="item-title">
+                    <md-truncate>
+                        <b md-highlight-text="document_search_text" md-highlight-flags="^i">
+                            {{document.objType|b1DocumentName}} {{document.docNum}},
+                        </b>
+                        <span>
+                            {{document.docDueDate | date: CONFIG.dateFormat}}
+                        </span>
+                    </md-truncate>
+                </span>
+                <span class="item-metadata">
+                    <em md-highlight-text="document_search_text" md-highlight-flags="^i">{{document.cardName || document.cardCode}}</em>
+                </span>
+            </md-item-template>
+            <div role="alert" md-auto-hide="false" ng-messages="frm.fld_doc_entry.$error" ng-show="frm.fld_doc_entry.$dirty || frm.fld_doc_entry.$submitted">
+                <span ng-message="md-require-match">{{'select_existing_document'|translate}}</span>
+            </div>
+        </md-autocomplete>
+
+        <md-autocomplete style="height:70px!important"
+                         required
+                         append-icon="sell"
+                         md-no-cache="true"
+                         md-input-name="fld_item_code"
+                         md-input-id="fld_item_code"
+                         md-floating-label="{{(vm.model.item.itemDescription || ('item'|translate))}}"
+                         md-selected-item="vm.model.item"
+                         md-search-text="item_search_text"
+                         md-items="line in vm.onItemSearch(item_search_text)"
+                         md-item-text="line.item.itemCode"
+                         md-clear-button="true"
+                         md-min-length="0"
+                         md-input-minlength="1"
+                         md-input-maxlength="30"
+                         md-require-match
+                         md-match-case-insensitive
+                         md-select-on-match
+                         md-select-on-focus
+                         md-delay="500"
+                         md-autoselect="true"
+                         md-menu-class="autocomplete-custom-template"
+                         input-enter-as-tab>
+            <md-item-template>
+                <span class="item-title">
+                    <span md-highlight-text="item_search_text" md-highlight-flags="^i">
+                        {{line.item.itemCode}} ({{'line'|translate|lowercase}} {{line.lineNum}})
+                    </span>
+                </span>
+                <span class="item-metadata">
+                    <em>{{line.item.itemDescription}}</em>
+                </span>
+            </md-item-template>
+            <div role="alert" md-auto-hide="false" ng-messages="frm.fld_item_code.$error" ng-show="frm.fld_item_code.$dirty || frm.fld_item_code.$submitted">
+                <span ng-message="required">{{'required'|translate}}</span>
+                <span ng-message="md-require-match">{{'select_existing_item'|translate}}</span>
+            </div>
+        </md-autocomplete>
+
+        <!-- QUANTITY -->
+        <md-input-container style="height:70px!important"
+                            flex md-no-float class="md-block md-icon-float md-icon-right">
+            <label>{{'quantity'|translate}}<span ng-show="vm.model.item.uom">&nbsp;({{vm.model.item.uom}})</span></label>
+            <md-icon class="material-icons md-dark md-inactive" role="img">pin</md-icon>
+            <input type="number" ng-pattern="CONFIG.decimalPattern" required md-select-on-focus input-enter-as-tab
+                   ng-min="CONFIG.decimalStep"
+                   name="fld_qty" id="fld_qty"
+                   ng-model="vm.model.quantity">
+            <div role="alert" md-auto-hide="false" ng-messages="frm.fld_qty.$error" ng-show="frm.fld_qty.$dirty || frm.fld_qty.$submitted">
+                <span ng-message="required">{{'required'|translate}}</span>
+                <span ng-message="pattern">{{'invalid_format'|translate}}</span>
+                <span ng-message="min">{{'the_minimum_value_is'|translate}} {{CONFIG.decimalStep}}</span>
+            </div>
+            <md-icon ng-click="vm.openCalculator($event);" aria-label="{{'calculator'|translate}}">calculate</md-icon>
+        </md-input-container>
+    </md-content>
+</form>
