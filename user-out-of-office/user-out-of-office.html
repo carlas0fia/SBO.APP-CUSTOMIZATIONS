@@ -1,0 +1,38 @@
+<!-- 1.0 -->
+<md-card ng-init="vm.initCustom()">
+    <div layout="row" flex layout-margin>
+        <div layout="column">
+            <div class="img height-150 width-150">
+                <a ng-href="{{vm.url}}" target="_blank">
+                    <img class="img height-150 width-150 md-media-md card-media"
+                         ng-src="{{vm.url}}">
+                </a>
+            </div>
+        </div>
+
+
+        <div layout="column" flex="auto">
+
+            <div id="username" layout="row" layout-align="space-around"  flex="auto">
+                <h1 style="font-size: medium;">{{vm.session.fullName}}</h1>
+            </div>
+            <div ng-if="vm.outOfOfficeStatus=='Y'" id="info" layout="row" layout-align="space-around" flex="auto">
+                <h1 style="color:blue" >{{'user_out_of_office'|translate}}</h1>
+            </div>
+
+
+                <div id="buttons" layout="row" layout-align="space-around" layout-wrap>
+
+                    <md-button ng-disabled="vm.outOfOfficeStatus=='N' || vm.userId==0" ng-click="vm.setOutOfOfficeStatus('N')" class="md-fab md-primary" aria-label="{{'come'|translate}}">
+                        <md-icon class="material-icons">work</md-icon>
+                    </md-button>
+
+                    <md-button ng-disabled="vm.outOfOfficeStatus=='Y' || vm.userId==0" ng-click="vm.setOutOfOfficeStatus('Y')" class="md-fab md-primary" aria-label="{{'leave'|translate}}">
+                        <md-icon class="material-icons">work_off</md-icon>
+                    </md-button>
+
+                </div>
+
+            </div>
+        </div>
+</md-card>
